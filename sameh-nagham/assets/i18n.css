@@ -595,3 +595,12 @@ html[lang="ar"] .text-center:has(> .flex > h1) :is(p, h1, span) {
 }
 .invite-venue-note::before { content: "🚗"; flex: none; font-size: 1.05rem; line-height: 1; }
 html[lang="ar"] .invite-venue-note { font-size: 1.05rem; }
+
+/* All text centred, in Arabic and English (the couple's choice): venue tip, the directions button
+   label, FAQ questions and answers, and the RSVP form labels and fields. */
+.invite-venue-note { justify-content: center; text-align: center; }
+button.rounded-full > .text-left { text-align: center; }
+[data-orientation="vertical"] > h3 > button { justify-content: center; gap: 0.5rem; text-align: center; }
+[role="region"][data-orientation="vertical"], [role="region"][data-orientation="vertical"] * { text-align: center; }
+.space-y-2 > label, .space-y-3 > label { display: block; text-align: center; }
+.space-y-2 > input, .space-y-2 > textarea, .space-y-3 > input, .space-y-3 > textarea { text-align: center; }

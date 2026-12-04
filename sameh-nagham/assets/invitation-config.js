@@ -6,7 +6,7 @@ window.invitationConfig = {
   // --- Couple and date ---
   initials: "S & N",
   headline: "Sameh & Nagham",
-  headline_subtitle: "Are getting married!",
+  headline_subtitle: "We can't wait to see you,",
   message: "We would be honoured to have you with us as we begin our life together.",
   page_title: "Sameh & Nagham: Wedding Invitation",
 
@@ -132,9 +132,9 @@ window.invitationConfig = {
   // Only what differs from the English above. Lists (schedule, FAQ, venue) are given in full.
   translations: {
     ar: {
-      headline: "سامح ونغم",
+      headline: "سامح & نغم",
       scroll_hint: "انزل لتحت",
-      headline_subtitle: "بيعزموكم على فرحهم",
+      headline_subtitle: "مستنينكم،",
       message: "هيفرّحنا جداً إنكم تكونوا معانا وإحنا بنبدأ حياتنا سوا.",
       page_title: "فرح سامح ونغم",
       envelope: {
