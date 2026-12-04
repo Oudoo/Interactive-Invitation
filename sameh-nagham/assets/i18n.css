@@ -482,10 +482,18 @@ html[lang="ar"] .env-letter .l-date { font-size: 1.15rem; }
 /* Memory video section (block "memory"): the video carries a padded backdrop that this mask fades
    into the page, so the clip has no hard rectangle edge. */
 .invite-memory { padding: 0.5rem 1.25rem 2.5rem; text-align: center; }
-.invite-memory-figure { margin: 0 auto; max-width: 22rem; }
+.invite-memory-figure { position: relative; margin: 0 auto; max-width: 22rem; }
 .invite-memory-video {
-  /* The soft cream edges are part of the video itself (no CSS mask), so phones play it smoothly. */
   display: block; width: 100%; height: auto; aspect-ratio: 720 / 890; cursor: pointer; background: #f8f5f2;
+}
+/* Soft faded edges, same shape as the original mask (10% at the sides, 8% top and bottom, rounded
+   corners where they meet). Drawn as a still cream layer over the video instead of a mask on it,
+   so phones keep playing the video smoothly and the cream always matches the page exactly. */
+.invite-memory-figure::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 720 / 890; pointer-events: none;
+  background:
+    linear-gradient(to right, #f8f5f2, rgba(248, 245, 242, 0) 10%, rgba(248, 245, 242, 0) 90%, #f8f5f2),
+    linear-gradient(to bottom, #f8f5f2, rgba(248, 245, 242, 0) 8%, rgba(248, 245, 242, 0) 92%, #f8f5f2);
 }
 .invite-memory-caption {
   margin: 0.2rem 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic;
