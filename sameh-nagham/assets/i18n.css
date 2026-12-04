@@ -604,3 +604,9 @@ button.rounded-full > .text-left { text-align: center; }
 [role="region"][data-orientation="vertical"], [role="region"][data-orientation="vertical"] * { text-align: center; }
 .space-y-2 > label, .space-y-3 > label { display: block; text-align: center; }
 .space-y-2 > input, .space-y-2 > textarea, .space-y-3 > input, .space-y-3 > textarea { text-align: center; }
+
+/* Hero text fade-in: the app fades each line with a browser animation that, as it ends, showed the
+   line invisible for one frame (a blink). This hold keeps the lines fully visible underneath once
+   they have all started fading in (0.5 s), so each fade ends cleanly. */
+@keyframes invite-hero-hold { from, to { opacity: 1; } }
+.text-center:has(> .flex > h1) :is(p, h1, span) { animation: invite-hero-hold 0.01s linear 0.5s forwards; }
