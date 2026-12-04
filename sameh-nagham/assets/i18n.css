@@ -562,3 +562,18 @@ html[lang="ar"] .invite-schedule-list h3 + p { font-size: 1.08rem; }
 /* Sections: tighter spacing between them (was 64px above and below each). */
 .invitation-blocks-color > .py-16 { padding-top: 2.75rem; padding-bottom: 2.75rem; }
 .invitation-blocks-color > .py-16 .mb-12 { margin-bottom: 2rem; }
+
+/* Hero (first screen after the envelope): the phone's own font (SF Pro on iPhone, Roboto on
+   Android), so it never waits for a web font, made bolder and darker, with a soft light halo and
+   a gentle drop shadow so it stands out from the garden photo. Same treatment in Arabic. */
+.text-center:has(> .flex > h1) :is(p, h1, span) {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Roboto, "Segoe UI", Arial, sans-serif !important;
+  color: #2b221c !important;
+  text-shadow: 0 0 2px rgba(255, 253, 248, 0.95), 0 0 12px rgba(255, 253, 248, 0.9), 0 2px 8px rgba(30, 18, 10, 0.35) !important;
+}
+.text-center:has(> .flex > h1) p { font-weight: 600 !important; }
+.text-center:has(> .flex > h1) h1 { font-style: normal !important; font-weight: 600 !important; letter-spacing: 0.01em; }
+html[lang="ar"] .text-center:has(> .flex > h1) :is(p, h1, span) {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Roboto, Tahoma, sans-serif !important;
+  letter-spacing: 0 !important;
+}
