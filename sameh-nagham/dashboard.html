@@ -261,6 +261,10 @@
 
   var pin = store.get('oudoo_dash_pin') || '';
   var altPin = '';
+  // Private link: dashboard.html#k=<key> opens straight away, no PIN to type. The key stays in the
+  // link's #part, which browsers never send to the website itself.
+  var linkKey = (location.hash.match(/[#&]k=([^&]+)/) || [])[1];
+  if (linkKey) { try { pin = decodeURIComponent(linkKey); } catch (e) { pin = linkKey; } store.set('oudoo_dash_pin', pin); }
   var data = null, lastOk = 0, timer = null, filter = 'all', showOld = false;
   var REFRESH = 15000;
 
