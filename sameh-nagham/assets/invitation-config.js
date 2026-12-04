@@ -232,4 +232,4 @@ window.invitationConfig = {
 };
 
 // From private.json (not in git)
-Object.assign(window.invitationConfig, {"rsvp_whatsapp": "201127060097", "tracking_url": "https://script.google.com/macros/s/AKfycbxJMdFiM4i7O0dqKxgXpj8qSsuYzQBqVOHuDFTuRvRiDEbOoBQJBqYFryR3FGGUjESSng/exec"});
+Object.assign(window.invitationConfig, {"rsvp_whatsapp": "201127060097", "tracking_url": "https://script.google.com/macros/s/AKfycbyLLiixsvECiLIVX-sOWaXRGsMHYD0HvJ3nETxoLI8zWdkd7Q4qgPG5ROpopKzrDzCBpw/exec"});
