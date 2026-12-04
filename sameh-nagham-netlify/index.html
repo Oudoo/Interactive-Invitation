@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script>
+      // Work out which folder the site is served from (domain root, a GitHub Pages
+      // sub-folder, or a private preview link) so assets and routes resolve from there.
+      // The app's router reads window.__APP_BASE__ as its basename.
+      (function() {
+        var path = window.location.pathname;
+        var deepLink = path.search(/\/(invite|save-the-date)\//);
+        var base = deepLink >= 0 ? path.slice(0, deepLink + 1) : path.replace(/[^\/]*$/, '');
+        document.write('<base href="' + base + '">');
+        window.__APP_BASE__ = base.replace(/\/$/, '');
+
+        // Opening the site itself shows the invitation.
+        if (deepLink < 0) {
+          window.history.replaceState({}, '', base + 'invite/sameh-nagham' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/favicon.ico">
+    <title>Sameh &amp; Nagham's Wedding</title>
+    <meta name="description" content="You are invited to the wedding of Sameh &amp; Nagham, Friday 1 January 2027, 7 PM, Cairo.">
+    <meta name="author" content="Sameh &amp; Nagham">
+
+    <!-- Load Local Wedding Invitation Configuration -->
+    <script src="assets/invitation-config.js"></script>
+    <!-- Language switch (EN / عربي) when the config has translations -->
+    <script src="assets/i18n.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="assets/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" as="style" href="assets/fonts-extra.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet"></noscript>
+
+    <script type="module" crossorigin="" src="assets/index--6NqYhMF.js"></script>
+    <link rel="stylesheet" crossorigin="" href="assets/index-CdUtDg8Z.css">
+    <link rel="stylesheet" href="assets/envelope.css">
+    <link rel="stylesheet" href="assets/i18n.css">
+
+    <style>
+      /* Placeholder shown only while the app loads (the app replaces #root's contents with the real
+         envelope cover). Kept plain on purpose: same colours as the cover, no video, no text. */
+      .loading-wrapper {
+        min-height: 100dvh;
+        background-color: #f5f0e6;
+        display: flex;
+        justify-content: center;
+      }
+      .loading-card {
+        width: min(100vw, 430px);
+        min-height: 100dvh;
+        background: linear-gradient(180deg, #fdfcfa 0%, #f6f2ec 100%);
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        animation: loadingFade 1.6s ease-in-out infinite;
+      }
+      @keyframes loadingFade {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.85; }
+      }
+    </style>
+</head>
+
+<body>
+    <div id="root">
+      <div class="loading-wrapper"><div class="loading-card" aria-label="Loading invitation"></div></div>
+    </div>
+    <!-- Envelope opening shown in front of the invitation (settings: invitation-config.js -> envelope) -->
+    <script src="assets/envelope.js"></script>
+    <!-- Optional: send RSVP replies to the couple on WhatsApp (invitation-config.js -> rsvp_whatsapp) -->
+    <script src="assets/rsvp-whatsapp.js"></script>
+    <!-- Optional: visits, envelope opens and RSVPs for the couple's live dashboard (invitation-config.js -> tracking_url) -->
+    <script src="assets/tracking.js"></script>
+</body>
+</html>

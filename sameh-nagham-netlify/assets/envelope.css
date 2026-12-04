@@ -1,0 +1,219 @@
+/* Envelope opening (built by assets/envelope.js, settings in invitation-config.js -> envelope).
+   It sits above the app until the guest taps it, then hands over to the app's own reveal. */
+
+/* Cairo (Arabic and Latin), available for envelope.font: "Cairo". SIL Open Font License 1.1. */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(fonts-ar/cairo-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(fonts-ar/cairo-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+#envelope-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  background: #f5f0e6;
+  transition: opacity 1.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#envelope-intro[hidden] { display: none; }
+#envelope-intro.is-leaving { opacity: 0; pointer-events: none; }
+
+.env-card {
+  position: relative;
+  width: min(100vw, 430px);
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 1700px;
+  cursor: pointer;
+  outline: none;
+  background: var(--env-liner);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.7s ease;
+}
+.env-card:focus-visible { box-shadow: inset 0 0 0 3px var(--env-seal); }
+
+.env-layer { position: absolute; inset: 0; }
+.env-layer svg { display: block; width: 100%; height: 100%; }
+.env-inside, .env-pocket, .env-grain { transition: transform 1.25s cubic-bezier(0.5, 0, 0.25, 1); }
+
+/* Inside of the envelope: a dark liner with a fine diamond pattern, seen once the flap opens. */
+.env-inside {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 220, 170, 0.07) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(255, 220, 170, 0.07) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, var(--env-liner-dark) 0%, var(--env-liner) 55%);
+}
+
+/* The card tucked inside. Its top part shows through the open flap, then it rises. */
+.env-letter {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 6%;
+  height: 100%;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf6ec 100%);
+  border-radius: 3px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 11%;
+  text-align: center;
+  color: var(--env-ink);
+  transition: transform 1.15s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.env-letter .l-sub {
+  font-family: var(--env-font, 'Cinzel', serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.env-letter .l-names {
+  font-family: var(--env-font, 'Great Vibes', cursive);
+  font-size: clamp(2.1rem, 10vw, 2.8rem);
+  line-height: 1.15;
+  margin-top: 0.6rem;
+  color: var(--env-seal);
+}
+.env-letter .l-rule {
+  width: 34%;
+  height: 1px;
+  margin: 0.9rem 0 0.7rem;
+  background: currentColor;
+  opacity: 0.3;
+}
+.env-letter .l-date {
+  font-family: var(--env-font, 'Cormorant Garamond', serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+/* envelope.font set (e.g. Cairo): one plain font everywhere, so the names are sized down from the script default. */
+.env-card.has-font .l-names { font-size: clamp(1.75rem, 8.2vw, 2.2rem); font-weight: 700; line-height: 1.35; }
+.env-card.has-font .t-names { font-size: clamp(1.7rem, 8vw, 2.1rem); font-weight: 700; line-height: 1.35; }
+.env-card.has-font .l-sub,
+.env-card.has-font .t-invited { font-weight: 600; }
+.env-card.has-font .l-date { font-weight: 600; font-size: 1rem; }
+.env-card.has-font .env-tap { font-weight: 600; }
+
+/* Flap shadows: drop-shadow follows the drawn shapes, so wrappers carry the filter. */
+.env-pocket { filter: drop-shadow(0 -2px 3px rgba(60, 35, 15, 0.18)); }
+.env-flap {
+  transform-origin: 50% 0;
+  transition: transform 1s cubic-bezier(0.45, 0.05, 0.3, 1);
+  filter: drop-shadow(0 4px 5px rgba(60, 35, 15, 0.25));
+}
+
+/* Subtle paper grain over the paper parts. */
+.env-grain {
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Wording on the front of the envelope. */
+.env-front-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 71%;
+  text-align: center;
+  color: var(--env-ink);
+  transition: opacity 0.45s ease;
+}
+.env-front-text .t-invited {
+  font-family: var(--env-font, 'Cinzel', serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.env-front-text .t-names {
+  font-family: var(--env-font, 'Great Vibes', cursive);
+  font-size: clamp(2rem, 9.5vw, 2.6rem);
+  line-height: 1.2;
+  margin-top: 0.35rem;
+}
+.env-tap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5%);
+  text-align: center;
+  font-family: var(--env-font, 'Cinzel', serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--env-ink);
+  animation: envTapPulse 2.2s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+@keyframes envTapPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.35; }
+}
+
+/* The wax seal sits on the tip of the flap. */
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 42%;
+  max-width: 180px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 7px rgba(45, 6, 14, 0.38));
+  animation: envSealBreathe 3.2s ease-in-out infinite;
+}
+.env-seal svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.env-seal img { width: 100%; height: 100%; display: block; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+@keyframes envSealBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.025); }
+}
+
+/* ---- Opening sequence (classes added by envelope.js) ---- */
+.env-card.is-opening .env-tap,
+.env-card.is-opening .env-front-text { opacity: 0; animation: none; }
+.env-card.is-opening .env-seal { animation: envSealLift 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) forwards; }
+@keyframes envSealLift {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  22% { transform: translate(-50%, -50%) scale(0.93); opacity: 1; }
+  100% { transform: translate(-50%, -78%) scale(1.3) rotate(-10deg); opacity: 0; }
+}
+.env-card.is-open .env-flap { transform: rotateX(-178deg); }
+/* The envelope drops away and the card stays in view, half out of the envelope. */
+.env-card.is-rising { background-color: #f5f0e6; }
+.env-card.is-rising .env-inside,
+.env-card.is-rising .env-pocket,
+.env-card.is-rising .env-grain { transform: translateY(58%); }
+.env-card.is-rising .env-letter { transform: translateY(12%); }
+#envelope-intro.is-leaving .env-letter { transform: translateY(12%) scale(1.08); }
+
+/* The app's own plain cover (under the envelope) is hidden while the envelope is in use. */
+.envelope-active #root .cursor-pointer { opacity: 0 !important; }
+
+/* Used while resetting for a replay: jump straight back to the closed envelope. */
+.env-card.is-resetting,
+.env-card.is-resetting * { transition: none !important; animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-seal, .env-tap { animation: none; }
+  .env-flap, .env-letter { transition-duration: 0.01s; }
+}
