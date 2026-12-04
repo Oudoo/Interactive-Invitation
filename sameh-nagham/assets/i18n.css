@@ -577,3 +577,13 @@ html[lang="ar"] .text-center:has(> .flex > h1) :is(p, h1, span) {
   font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Roboto, Tahoma, sans-serif !important;
   letter-spacing: 0 !important;
 }
+
+/* Venue travel tip under the address (venueDays[].note). */
+.invite-venue-note {
+  display: flex; align-items: center; gap: 0.55rem; max-width: 20rem; margin-inline: auto;
+  padding: 0.6rem 0.95rem; border-radius: 0.85rem; text-align: start;
+  background: #fffdf9; border: 1px solid rgba(110, 20, 36, 0.2); border-inline-start: 3px solid #7d1626;
+  color: #4a3a30; font-size: 0.98rem; line-height: 1.5;
+}
+.invite-venue-note::before { content: "🚗"; flex: none; font-size: 1.05rem; line-height: 1; }
+html[lang="ar"] .invite-venue-note { font-size: 1.05rem; }

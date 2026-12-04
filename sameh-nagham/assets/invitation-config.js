@@ -101,6 +101,7 @@ window.invitationConfig = {
         label: "Venue",
         name: "Seven Star Wedding Hall",
         address: "Cairo, Egypt",
+        note: "Take the Autostrad: it's a much easier way to get there.",   // travel tip under the address
         mapUrl: "https://maps.app.goo.gl/cbvUNpV5SfR4Vu7w8",
         showMap: false
       }
@@ -201,6 +202,7 @@ window.invitationConfig = {
             label: "مكان الفرح",
             name: "قاعة أفراح سيفن ستار",
             address: "القاهرة، مصر",
+            note: "استخدم الأوتوستراد، هتلاقي الوصول أسهل بكتير.",
             mapUrl: "https://maps.app.goo.gl/cbvUNpV5SfR4Vu7w8",
             showMap: false
           }
