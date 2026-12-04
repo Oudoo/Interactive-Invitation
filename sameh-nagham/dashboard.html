@@ -139,6 +139,10 @@
   .lock input { width: 100%; font: inherit; font-size: 1.05rem; text-align: center; letter-spacing: .12em; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
   .lock button { margin-top: 10px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--accent-ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .lock .err { color: var(--warn); min-height: 1.4em; margin-top: 10px; font-size: .86rem; }
+  .lock .pinwrap { position: relative; }
+  .lock .pinwrap input { padding-right: 64px; padding-left: 64px; }
+  .lock .lock-show { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: auto; margin: 0; padding: 6px 10px;
+    background: none; color: var(--accent-ink); font-size: .82rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -156,7 +160,10 @@
     <h2>Enter your PIN</h2>
     <p>The PIN you set in the Google Sheet script.</p>
     <form id="pinForm" autocomplete="off">
-      <input id="pin" type="password" inputmode="text" aria-label="PIN" required>
+      <div class="pinwrap">
+        <input id="pin" type="password" inputmode="text" aria-label="PIN" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button type="button" class="lock-show" id="pinShow" aria-label="Show PIN">Show</button>
+      </div>
       <button type="submit">Open dashboard</button>
     </form>
     <div class="err" id="pinErr" role="alert"></div>
@@ -253,6 +260,7 @@
   if (!valid) { $('notSet').hidden = false; setLive('bad', 'Not connected'); return; }
 
   var pin = store.get('oudoo_dash_pin') || '';
+  var altPin = '';
   var data = null, lastOk = 0, timer = null, filter = 'all', showOld = false;
   var REFRESH = 15000;
 
@@ -271,7 +279,12 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d && d.error) {
-          if (d.error === 'pin') { store.del('oudoo_dash_pin'); pin = ''; showLock('That PIN is not right.'); return; }
+          if (d.error === 'pin') {
+            if (altPin) { pin = altPin; altPin = ''; load(); return; } // typed with Arabic digits: try exactly as typed too
+            store.del('oudoo_dash_pin'); pin = '';
+            showLock('That PIN is not right. It has to match DASHBOARD_PIN in the script exactly (capital letters count). If you changed it, deploy a new version of the script.');
+            return;
+          }
           if (d.error === 'locked') { showLock('Too many wrong PINs. Try again in 10 minutes.'); return; }
           if (d.error === 'setup') { showLock('Set DASHBOARD_PIN (6+ characters) in the Google Sheet script, then deploy a new version.'); return; }
           throw new Error(d.error);
@@ -301,11 +314,22 @@
 
   $('pinForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    pin = $('pin').value.trim();
+    var typed = $('pin').value.trim();
+    // Arabic keyboards type ٠١٢٣ / ۰۱۲۳: send ordinary digits first, then exactly as typed if that fails.
+    pin = typed.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x660); })
+               .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); });
+    altPin = pin !== typed ? typed : '';
     if (!pin) return;
     store.set('oudoo_dash_pin', pin);
     $('pinErr').textContent = 'Checking…';
     load();
+  });
+  $('pinShow').addEventListener('click', function () {
+    var input = $('pin'), show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    this.textContent = show ? 'Hide' : 'Show';
+    this.setAttribute('aria-label', show ? 'Hide PIN' : 'Show PIN');
+    input.focus();
   });
   $('lockBtn').addEventListener('click', function () { store.del('oudoo_dash_pin'); pin = ''; data = null; $('pin').value = ''; showLock(''); });
   $('refresh').addEventListener('click', load);
