@@ -1,0 +1,569 @@
+/* Arabic text for the invitation (assets/i18n.js switches the page to Arabic).
+   The app's fonts (Cinzel, Great Vibes, ...) have no Arabic letters, so each one gets an Arabic
+   companion here under the same name, limited to Arabic characters with unicode-range:
+   flowing script fonts -> Aref Ruqaa, everything else -> Amiri. English text keeps its usual font,
+   and these files only download when Arabic is on screen.
+   Fonts: Amiri and Aref Ruqaa, SIL Open Font License 1.1 (see fonts-ar/README.md). */
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Alex Brush';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Alex Brush';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Alex Brush';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Alex Brush';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Merriweather';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Merriweather';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Merriweather';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Merriweather';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Raleway';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Raleway';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(fonts-ar/amiri-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(fonts-ar/amiri-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* ---- Right-to-left page (html dir="rtl", set by i18n.js) ---- */
+/* Letter-spacing breaks the joins between Arabic letters. */
+html[lang="ar"] #root *,
+html[lang="ar"] #envelope-intro * { letter-spacing: 0 !important; }
+/* Arabic reads better a little larger than the tiny spaced-out capitals used in English. */
+html[lang="ar"] .env-letter .l-sub,
+html[lang="ar"] .env-front-text .t-invited { font-family: var(--env-font, 'Cormorant Garamond', serif); font-size: 0.95rem; opacity: 0.85; }
+html[lang="ar"] .env-tap { font-family: var(--env-font, 'Cormorant Garamond', serif); font-size: 1.15rem; }
+html[lang="ar"] .env-letter .l-names,
+html[lang="ar"] .env-front-text .t-names { line-height: 1.5; }
+html[lang="ar"] .env-letter .l-date { font-size: 1.15rem; }
+
+/* ---- Language switch (built by i18n.js) ---- */
+.lang-toggle {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: max(14px, calc(50vw - 215px + 14px));
+  z-index: 10002;
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.82);
+  border: 1px solid rgba(90, 70, 54, 0.18);
+  box-shadow: 0 4px 14px rgba(40, 20, 10, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  direction: ltr;
+  transition: opacity 0.4s ease;
+}
+.lang-toggle button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  min-width: 46px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: transparent;
+  color: #5a4636;
+  font-family: 'Cormorant Garamond', 'Amiri', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-toggle button[lang="ar"] { font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+.lang-toggle button[aria-pressed="true"] { background: #7d1626; color: #fff8ee; }
+.lang-toggle button:focus-visible { outline: 2px solid #7d1626; outline-offset: 2px; }
+/* Out of the way while the envelope is opening. */
+.envelope-opening .lang-toggle { opacity: 0; pointer-events: none; }
+
+/* exact-weight Arabic faces.
+   Chrome and Safari pick one weight group per font before looking at unicode-range, so an
+   Arabic face is only used when its style and weight are exactly those of the web font's own
+   faces (fonts.css, fonts-extra.css). Without these, text at those weights (the schedule
+   titles, the RSVP form, the WhatsApp step) fell back to whatever font the phone has. */
+@font-face { font-family: 'Alex Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts-ar/aref-ruqaa-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Great Vibes'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/aref-ruqaa-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Libre Baskerville'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Libre Baskerville'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Libre Baskerville'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Merriweather'; font-style: italic; font-weight: 300; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Merriweather'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts-ar/amiri-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts-ar/amiri-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+
+/* Pop-up messages ("Reply sent") in the invitation's text font, like everything else. */
+[data-sonner-toaster] [data-sonner-toast], [data-sonner-toaster] [data-sonner-toast] * { font-family: 'Cormorant Garamond', serif !important; }
+
+/* ---- Quran verse section (block "verse", block_content.verse) ----------------------------------
+   Arabic in Amiri (through the Cormorant Garamond mapping above), English in Cormorant Garamond. */
+.invite-verse { padding: 3rem 1.25rem 1.5rem; text-align: center; font-family: 'Cormorant Garamond', serif; }
+.invite-verse-card {
+  position: relative; max-width: 26rem; margin: 0 auto; padding: 2.4rem 1.1rem 2.1rem;
+  border-top: 1px solid rgba(110, 20, 36, 0.22); border-bottom: 1px solid rgba(110, 20, 36, 0.22);
+}
+.invite-verse-card::before, .invite-verse-card::after {
+  content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
+  background: #f8f5f2; border: 1px solid rgba(110, 20, 36, 0.45); transform: rotate(45deg);
+}
+.invite-verse-card::before { top: -5px; }
+.invite-verse-card::after { bottom: -5px; }
+.invite-verse-intro { margin: 0 0 1.1rem; font-size: 1.15rem; line-height: 1.9; color: #6e1424; letter-spacing: 0; }
+.invite-verse-text {
+  margin: 0; font-size: 1.5rem; line-height: 2.2; color: #3f342c; letter-spacing: 0;
+  word-spacing: 0.04em; text-wrap: balance;
+}
+.invite-verse-bracket { color: #6e1424; font-size: 1.1em; padding: 0 0.15em; }
+.invite-verse-ref { margin: 1.1rem 0 0; font-size: 1rem; line-height: 1.6; color: #8a7565; letter-spacing: 0.02em; }
+.invite-verse-translation {
+  margin: 1.25rem auto 0; max-width: 22rem; font-size: 1.12rem; line-height: 1.6; font-style: italic; color: #5a5248;
+}
+@media (max-width: 360px) { .invite-verse-text { font-size: 1.35rem; } }
+
+/* Memory video section (block "memory"): the video carries a padded backdrop that this mask fades
+   into the page, so the clip has no hard rectangle edge. */
+.invite-memory { padding: 0.5rem 1.25rem 2.5rem; text-align: center; }
+.invite-memory-figure { margin: 0 auto; max-width: 22rem; }
+.invite-memory-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 720 / 890; cursor: pointer;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+                      linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+              linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.invite-memory-caption {
+  margin: 0.2rem 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1.3rem; line-height: 1.6; color: #6e1424; letter-spacing: 0.02em;
+}
+html[lang="ar"] .invite-memory-caption { font-style: normal; font-size: 1.25rem; letter-spacing: 0; }
+
+/* "Scroll down" hint on the first screen after the envelope opens (assets/scroll-hint.js).
+   Liquid-glass capsule: blurred, saturated backdrop, a light rim and a soft specular sheen. */
+.scroll-hint {
+  position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  padding: 7px 20px 4px; border-radius: 999px; overflow: hidden; isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 100%), rgba(70, 45, 30, 0.12);
+  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.28),
+    inset 0 0 16px rgba(255, 255, 255, 0.16),
+    0 10px 28px rgba(45, 28, 18, 0.22),
+    0 2px 6px rgba(45, 28, 18, 0.12);
+  color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.74rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.22em; text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(45, 28, 18, 0.5); white-space: nowrap;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.scroll-hint::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.10) 30%,
+              rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.18) 100%);
+  opacity: 0.75;
+}
+.scroll-hint:active { transform: translate(-50%, 0) scale(0.96); }
+.scroll-hint.is-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.scroll-hint svg {
+  width: 16px; height: 16px; margin-top: -1px;
+  filter: drop-shadow(0 1px 1.5px rgba(45, 28, 18, 0.45));
+  animation: scroll-hint-bounce 1.6s ease-in-out infinite;
+}
+@keyframes scroll-hint-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+html[lang="ar"] .scroll-hint { font-size: 0.92rem; letter-spacing: 0; text-transform: none; padding-top: 5px; }
+@media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
+/* Schedule: centred timeline. Each moment is icon, time, title and note, joined to the next by a
+   fine line. Markup comes from the app's vertical list (class invite-schedule-list). */
+.invite-schedule-list { max-width: 22rem; margin: 0 auto; }
+.invite-schedule-list > * { flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; }
+.invite-schedule-list > * ~ * { margin-top: 0.9rem !important; }
+.invite-schedule-list > * > :first-child { flex-direction: column-reverse; gap: 0.55rem; }
+.invite-schedule-list > * > :first-child > :first-child {
+  margin: 0 !important; padding: 0 !important; background: none !important; color: #6e1424 !important;
+  font-size: 0.95rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.4;
+}
+.invite-schedule-list > * > :first-child > :last-child {
+  width: 2.75rem; height: 2.75rem; border: 1px solid rgba(110, 20, 36, 0.28); background: #fffdf9;
+  box-shadow: 0 2px 8px rgba(63, 52, 44, 0.08);
+}
+.invite-schedule-list > * > :first-child > :last-child svg { width: 1.15rem; height: 1.15rem; color: #6e1424; opacity: 0.8; }
+.invite-schedule-list > * > :last-child { flex: none; padding-top: 0; }
+.invite-schedule-list h3 { margin: 0; font-size: 1.3rem; line-height: 1.35; font-weight: 600; color: #3f342c; }
+.invite-schedule-list h3 + p {
+  max-width: 19rem; margin: 0.25rem auto 0; font-size: 1.02rem; line-height: 1.55; color: #6b5e54;
+}
+.invite-schedule-list > :not(:last-child)::after {
+  content: ""; display: block; width: 1px; height: 1.9rem; margin-top: 0.8rem;
+  background: linear-gradient(rgba(110, 20, 36, 0.35), rgba(110, 20, 36, 0));
+}
+html[lang="ar"] .invite-schedule-list > * > :first-child > :first-child { letter-spacing: 0; font-size: 1.05rem; }
+html[lang="ar"] .invite-schedule-list h3 { font-size: 1.4rem; }
+html[lang="ar"] .invite-schedule-list h3 + p { font-size: 1.08rem; }
+
+/* Sections: tighter spacing between them (was 64px above and below each). */
+.invitation-blocks-color > .py-16 { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+.invitation-blocks-color > .py-16 .mb-12 { margin-bottom: 2rem; }

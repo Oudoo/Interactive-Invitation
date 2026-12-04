@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedding Dashboard</title>
+<link rel="icon" href="assets/favicon.ico">
+<!-- The couple's settings: names and tracking_url (the Google Sheet script's web app address). -->
+<script src="assets/invitation-config.js"></script>
+<style>
+  :root {
+    --bg: #f6f1e9; --surface: #fffdf9; --surface-2: #f3ece2; --border: #e6dccf;
+    --text: #2a211c; --text-2: #6c5f56; --text-3: #8f8177;
+    --accent: #a3324b; --accent-ink: #7a1f33; --track: #efe6da;
+    --good: #0aac23; --good-ink: #0b7a1e; --muted-mark: #b9aca1; --warn: #b7791f;
+    --shadow: 0 1px 2px rgba(60, 40, 25, .06), 0 4px 16px rgba(60, 40, 25, .05);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --surface: #1e1a18; --surface-2: #272220; --border: #352e2a;
+      --text: #f1ebe4; --text-2: #b3a59b; --text-3: #8d8077;
+      --accent: #d0687c; --accent-ink: #e996a6; --track: #2e2724;
+      --good: #0aac23; --good-ink: #4cd263; --muted-mark: #6f635b; --warn: #e0a64a;
+      --shadow: none; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --surface: #1e1a18; --surface-2: #272220; --border: #352e2a;
+    --text: #f1ebe4; --text-2: #b3a59b; --text-3: #8d8077;
+    --accent: #d0687c; --accent-ink: #e996a6; --track: #2e2724;
+    --good: #0aac23; --good-ink: #4cd263; --muted-mark: #6f635b; --warn: #e0a64a;
+    --shadow: none; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  h1 { font: 600 1.5rem/1.2 "Cormorant Garamond", Georgia, serif; margin: 0; letter-spacing: .01em; }
+  .sub { margin: 2px 0 0; color: var(--text-2); font-size: .9rem; }
+  .live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: .82rem; color: var(--text-2); white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-mark); }
+  .live.ok .dot { background: var(--good); box-shadow: 0 0 0 0 rgba(10, 172, 35, .5); animation: pulse 2s infinite; }
+  .live.bad .dot { background: var(--warn); }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(10, 172, 35, 0); } 100% { box-shadow: 0 0 0 0 rgba(10, 172, 35, 0); } }
+  @media (prefers-reduced-motion: reduce) { .live.ok .dot { animation: none; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+  .card h2 { font-size: .95rem; font-weight: 600; margin: 0 0 2px; }
+  .card .hint { color: var(--text-3); font-size: .8rem; margin: 0 0 14px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .tile { padding: 14px 16px; }
+  .tile .label { color: var(--text-2); font-size: .8rem; }
+  .tile .value { font-size: 2rem; font-weight: 650; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .note { color: var(--text-3); font-size: .78rem; margin-top: 4px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* Funnel: one hue, value labels, bars start at the baseline (left) with a 4px rounded end. */
+  .funnel { display: grid; gap: 12px; }
+  .frow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; padding: 2px 0; border-radius: 8px; outline: none; }
+  .frow:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .frow .name { font-size: .88rem; }
+  .frow .num { font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--text); }
+  .frow .num span { color: var(--text-3); margin-left: 6px; }
+  .bar { grid-column: 1 / -1; height: 10px; background: var(--track); border-radius: 0 5px 5px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 0 4px 4px 0; transition: width .5s ease; }
+
+  /* Visitors per day */
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: 190px; overflow: visible; }
+  .chart .grid line { stroke: var(--border); stroke-width: 1; }
+  .chart .axis text { fill: var(--text-3); font-size: 11px; }
+  .chart rect.hit { fill: transparent; }
+  details.numbers { margin-top: 10px; font-size: .82rem; color: var(--text-2); }
+  details.numbers summary { cursor: pointer; }
+  details.numbers table { margin-top: 8px; border-collapse: collapse; }
+  details.numbers td, details.numbers th { padding: 3px 14px 3px 0; text-align: left; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--text-3); font-size: .88rem; padding: 18px 0; text-align: center; }
+
+  .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--text); color: var(--bg); font-size: .8rem; padding: 6px 9px; border-radius: 8px; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; white-space: nowrap; }
+  .tip.show { opacity: 1; transform: none; }
+  .tip b { font-weight: 650; }
+
+  /* RSVP list */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .83rem; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .search { flex: 1 1 160px; min-width: 0; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: .88rem; }
+  table.rsvps { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table.rsvps th { text-align: left; color: var(--text-3); font-weight: 500; font-size: .78rem; padding: 0 10px 8px 0; border-bottom: 1px solid var(--border); }
+  table.rsvps td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.rsvps tr.old td { color: var(--text-3); }
+  table.rsvps tr.old td:first-child::after { content: " (earlier answer)"; font-size: .75rem; }
+  .status { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .status.yes { color: var(--good-ink); }
+  .status.no { color: var(--text-2); }
+  .status svg { width: 14px; height: 14px; flex: none; }
+  .msg { color: var(--text-2); max-width: 340px; overflow-wrap: anywhere; }
+  .when { color: var(--text-3); white-space: nowrap; }
+  .num-col { font-variant-numeric: tabular-nums; }
+  .more { margin-top: 10px; }
+  .linkbtn { background: none; border: 0; color: var(--accent-ink); font: inherit; font-size: .84rem; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    table.rsvps thead { display: none; }
+    table.rsvps, table.rsvps tbody, table.rsvps tr, table.rsvps td { display: block; width: 100%; }
+    table.rsvps tr { border-bottom: 1px solid var(--border); padding: 10px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+    table.rsvps td { border: 0; padding: 0; }
+    table.rsvps td.n { font-weight: 600; }
+    table.rsvps td.s { text-align: right; }
+    table.rsvps td.p::before { content: "People: "; color: var(--text-3); }
+    table.rsvps td.m { grid-column: 1 / -1; }
+    table.rsvps td.w { grid-column: 1 / -1; font-size: .78rem; }
+  }
+
+  /* Activity and breakdowns */
+  ul.feed { list-style: none; margin: 0; padding: 0; max-height: 330px; overflow: auto; }
+  ul.feed li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .86rem; }
+  ul.feed li:last-child { border-bottom: 0; }
+  .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text-2); flex: none; }
+  .ico svg { width: 15px; height: 15px; }
+  .feed .t { margin-left: auto; color: var(--text-3); font-size: .78rem; white-space: nowrap; }
+  .badge { font-size: .7rem; color: var(--text-3); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; }
+  .split { display: grid; gap: 10px; margin-bottom: 16px; }
+  .split .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .86rem; }
+  .split .row .num { font-variant-numeric: tabular-nums; color: var(--text-2); }
+
+  footer { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 18px; color: var(--text-3); font-size: .82rem; }
+  footer a { color: var(--accent-ink); }
+
+  /* PIN screen */
+  .lock { max-width: 360px; margin: 10vh auto 0; text-align: center; }
+  .lock h2 { font: 600 1.4rem "Cormorant Garamond", Georgia, serif; margin: 0 0 6px; }
+  .lock p { color: var(--text-2); margin: 0 0 16px; font-size: .9rem; }
+  .lock input { width: 100%; font: inherit; font-size: 1.05rem; text-align: center; letter-spacing: .12em; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
+  .lock button { margin-top: 10px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--accent-ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .lock .err { color: var(--warn); min-height: 1.4em; margin-top: 10px; font-size: .86rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">Wedding dashboard</h1>
+      <p class="sub" id="subtitle">Live replies and visits</p>
+    </div>
+    <div class="live" id="live" role="status" aria-live="polite"><span class="dot"></span><span id="liveText">Connecting…</span></div>
+  </header>
+
+  <section class="lock card" id="lock" hidden>
+    <h2>Enter your PIN</h2>
+    <p>The PIN you set in the Google Sheet script.</p>
+    <form id="pinForm" autocomplete="off">
+      <input id="pin" type="password" inputmode="text" aria-label="PIN" required>
+      <button type="submit">Open dashboard</button>
+    </form>
+    <div class="err" id="pinErr" role="alert"></div>
+  </section>
+
+  <section class="card" id="notSet" hidden>
+    <h2>Not connected yet</h2>
+    <p class="hint">Set <code>tracking_url</code> in the invitation's settings to the Google Sheet script's web app address, then rebuild.</p>
+  </section>
+
+  <main id="app" hidden>
+    <div class="tiles">
+      <div class="card tile"><div class="label">Visitors</div><div class="value" id="tVisitors">–</div><div class="note" id="nVisitors"></div></div>
+      <div class="card tile"><div class="label">Opened the envelope</div><div class="value" id="tOpened">–</div><div class="note" id="nOpened"></div></div>
+      <div class="card tile"><div class="label">Replies</div><div class="value" id="tReplies">–</div><div class="note" id="nReplies"></div></div>
+      <div class="card tile"><div class="label">Guests coming</div><div class="value" id="tPeople">–</div><div class="note" id="nPeople"></div></div>
+      <div class="card tile"><div class="label">Not coming</div><div class="value" id="tNo">–</div><div class="note" id="nNo"></div></div>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>From visit to reply</h2>
+        <p class="hint">Guests (phones) at each step, as a share of all visitors.</p>
+        <div class="funnel" id="funnel"></div>
+      </section>
+      <section class="card">
+        <h2>Visitors per day</h2>
+        <p class="hint">Different phones that opened the link each day.</p>
+        <div class="chart" id="perDay"></div>
+        <details class="numbers"><summary>Show the numbers</summary><table id="perDayTable"></table></details>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom:12px">
+      <h2>RSVPs</h2>
+      <p class="hint">Newest first. A guest who answers again from the same phone replaces their earlier answer.</p>
+      <div class="toolbar">
+        <button class="chip" data-filter="all" aria-pressed="true">All <span id="cAll"></span></button>
+        <button class="chip" data-filter="yes" aria-pressed="false">Coming <span id="cYes"></span></button>
+        <button class="chip" data-filter="no" aria-pressed="false">Not coming <span id="cNo"></span></button>
+        <input class="search" id="search" type="search" placeholder="Search names or messages" aria-label="Search RSVPs">
+      </div>
+      <table class="rsvps">
+        <thead><tr><th>Name</th><th>Answer</th><th>People</th><th>Message</th><th>When</th></tr></thead>
+        <tbody id="rsvpBody"></tbody>
+      </table>
+      <div class="empty" id="rsvpEmpty" hidden>No replies yet.</div>
+      <div class="more"><button class="linkbtn" id="toggleOld" hidden></button></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Latest activity</h2>
+        <p class="hint">Updates by itself every 15 seconds.</p>
+        <ul class="feed" id="feed"></ul>
+        <div class="empty" id="feedEmpty" hidden>Nothing yet. Share the invitation link to get started.</div>
+      </section>
+      <section class="card">
+        <h2>Language</h2>
+        <p class="hint">Language each visitor read the invitation in.</p>
+        <div class="split" id="langs"></div>
+        <h2>Device</h2>
+        <p class="hint">Phone or computer.</p>
+        <div class="split" id="devices"></div>
+      </section>
+    </div>
+
+    <footer>
+      <span id="updated"></span>
+      <a id="sheetLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the Google Sheet</a>
+      <button class="linkbtn" id="refresh" type="button">Refresh now</button>
+      <button class="linkbtn" id="lockBtn" type="button">Lock</button>
+    </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  var config = window.invitationConfig || {};
+  var url = String(config.tracking_url || '');
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  // This phone belongs to the couple: don't count its visits to the invitation.
+  store.set('oudoo_notrack', '1');
+
+  if (config.headline) { $('title').textContent = config.headline; document.title = config.headline + ' · Dashboard'; }
+
+  var valid = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) || /^http:\/\/(127\.0\.0\.1|localhost):\d+\/exec$/.test(url);
+  if (!valid) { $('notSet').hidden = false; setLive('bad', 'Not connected'); return; }
+
+  var pin = store.get('oudoo_dash_pin') || '';
+  var data = null, lastOk = 0, timer = null, filter = 'all', showOld = false;
+  var REFRESH = 15000;
+
+  function setLive(kind, text) { $('live').className = 'live ' + (kind || ''); $('liveText').textContent = text; }
+
+  function showLock(message) {
+    $('app').hidden = true; $('lock').hidden = false;
+    $('pinErr').textContent = message || '';
+    setLive('', 'Locked');
+    setTimeout(function () { $('pin').focus(); }, 50);
+  }
+
+  function load() {
+    if (!pin) { showLock(''); return; }
+    fetch(url + '?pin=' + encodeURIComponent(pin) + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.error) {
+          if (d.error === 'pin') { store.del('oudoo_dash_pin'); pin = ''; showLock('That PIN is not right.'); return; }
+          if (d.error === 'locked') { showLock('Too many wrong PINs. Try again in 10 minutes.'); return; }
+          if (d.error === 'setup') { showLock('Set DASHBOARD_PIN (6+ characters) in the Google Sheet script, then deploy a new version.'); return; }
+          throw new Error(d.error);
+        }
+        data = d; lastOk = Date.now();
+        $('lock').hidden = true; $('app').hidden = false;
+        render();
+        tick();
+      })
+      .catch(function () { setLive('bad', 'Reconnecting…'); });
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    timer = setInterval(function () { if (document.visibilityState === 'visible' && pin) load(); }, REFRESH);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && pin) load(); });
+
+  function tick() {
+    if (!lastOk) return;
+    var s = Math.round((Date.now() - lastOk) / 1000);
+    if (s < 45) setLive('ok', s < 5 ? 'Live · just updated' : 'Live · ' + s + 's ago');
+    else setLive('bad', 'Updated ' + ago(new Date(lastOk)));
+    $('updated').textContent = 'Last updated ' + new Date(lastOk).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  }
+  setInterval(tick, 1000);
+
+  $('pinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    pin = $('pin').value.trim();
+    if (!pin) return;
+    store.set('oudoo_dash_pin', pin);
+    $('pinErr').textContent = 'Checking…';
+    load();
+  });
+  $('lockBtn').addEventListener('click', function () { store.del('oudoo_dash_pin'); pin = ''; data = null; $('pin').value = ''; showLock(''); });
+  $('refresh').addEventListener('click', load);
+
+  // ---------- helpers
+  function n(x) { return (Number(x) || 0).toLocaleString(); }
+  function pct(a, b) { return b ? Math.round((a / b) * 100) + '%' : '–'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ago(d) {
+    var s = (Date.now() - d.getTime()) / 1000;
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    return d.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+  var ICONS = {
+    visit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 10l9 6 9-6"/></svg>',
+    rsvp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+    yes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+  };
+  var WORDS = { visit: 'Someone opened the link', open: 'Someone tapped the wax seal', rsvp: 'New RSVP', whatsapp: 'Reply sent on WhatsApp' };
+  var LANGS = { ar: 'Arabic', en: 'English' };
+
+  var tip = $('tip');
+  function showTip(html, x, y) { tip.innerHTML = html; tip.classList.add('show'); var w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2)) + 'px'; tip.style.top = (y - tip.offsetHeight - 10) + 'px'; }
+  function hideTip() { tip.classList.remove('show'); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ---------- render
+  function render() {
+    var d = data;
+    $('tVisitors').textContent = n(d.visitors);
+    $('nVisitors').textContent = n(d.visits) + ' page views';
+    $('tOpened').textContent = n(d.opened);
+    $('nOpened').textContent = pct(d.opened, d.visitors) + ' of visitors';
+    $('tReplies').textContent = n(d.replies);
+    $('nReplies').textContent = n(d.whatsapp) + ' also sent on WhatsApp';
+    $('tPeople').textContent = n(d.peopleComing);
+    $('nPeople').textContent = 'from ' + n(d.coming) + (d.coming === 1 ? ' reply' : ' replies');
+    $('tNo').textContent = n(d.notComing);
+    $('nNo').textContent = d.notComing === 1 ? 'reply' : 'replies';
+    if (d.sheetUrl && /^https:\/\/docs\.google\.com\//.test(d.sheetUrl)) { $('sheetLink').href = d.sheetUrl; $('sheetLink').hidden = false; }
+    renderFunnel(d); renderPerDay(d); renderRsvps(d); renderFeed(d); renderSplit('langs', d.languages, LANGS); renderSplit('devices', d.devices, { mobile: 'Phone', desktop: 'Computer' });
+  }
+
+  function renderFunnel(d) {
+    var steps = [['Visited the invitation', d.visitors], ['Tapped the wax seal', d.opened], ['Sent an RSVP', d.replies], ['Sent it on WhatsApp too', d.whatsapp]];
+    var box = $('funnel'); box.textContent = '';
+    var max = Math.max(1, d.visitors);
+    steps.forEach(function (s) {
+      var row = el('div', 'frow'); row.tabIndex = 0;
+      row.appendChild(el('div', 'name', s[0]));
+      var num = el('div', 'num', n(s[1])); num.appendChild(el('span', null, pct(s[1], d.visitors))); row.appendChild(num);
+      var bar = el('div', 'bar'); var fill = el('i'); bar.appendChild(fill); row.appendChild(bar);
+      row.setAttribute('aria-label', s[0] + ': ' + s[1] + ', ' + pct(s[1], d.visitors) + ' of visitors');
+      var show = function (x, y) { showTip('<b>' + esc(s[0]) + '</b><br>' + n(s[1]) + ' · ' + pct(s[1], d.visitors) + ' of visitors', x, y); };
+      row.addEventListener('mousemove', function (e) { show(e.clientX, e.clientY); });
+      row.addEventListener('mouseleave', hideTip);
+      row.addEventListener('focus', function () { var r = row.getBoundingClientRect(); show(r.left + r.width / 2, r.top); });
+      row.addEventListener('blur', hideTip);
+      box.appendChild(row);
+      requestAnimationFrame(function () { fill.style.width = Math.min(100, (s[1] / max) * 100) + '%'; });
+    });
+  }
+
+  function dayLabel(key) { var p = key.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString([], { day: 'numeric', month: 'short' }); }
+
+  function renderPerDay(d) {
+    var box = $('perDay'); box.textContent = '';
+    var days = (d.perDay || []).slice(-30);
+    var table = $('perDayTable'); table.textContent = '';
+    if (!days.length) { box.appendChild(el('div', 'empty', 'No visits yet.')); return; }
+    var hr = el('tr'); hr.appendChild(el('th', null, 'Day')); hr.appendChild(el('th', null, 'Visitors')); table.appendChild(hr);
+    days.forEach(function (x) { var tr = el('tr'); tr.appendChild(el('td', null, dayLabel(x.day))); tr.appendChild(el('td', null, n(x.visitors))); table.appendChild(tr); });
+
+    var W = box.clientWidth || 460, H = 190, L = 30, R = 6, T = 10, B = 24;
+    var max = Math.max.apply(null, days.map(function (x) { return x.visitors; }));
+    var stepUp = max <= 5 ? 1 : max <= 10 ? 2 : max <= 25 ? 5 : max <= 50 ? 10 : Math.ceil(max / 5 / 10) * 10;
+    var top = Math.max(stepUp, Math.ceil(max / stepUp) * stepUp);
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Visitors per day, last ' + days.length + ' days');
+    var y = function (v) { return T + (H - T - B) * (1 - v / top); };
+    var grid = document.createElementNS(ns, 'g'); grid.setAttribute('class', 'grid');
+    var axis = document.createElementNS(ns, 'g'); axis.setAttribute('class', 'axis');
+    for (var v = 0; v <= top; v += stepUp) {
+      var ln = document.createElementNS(ns, 'line'); ln.setAttribute('x1', L); ln.setAttribute('x2', W - R); ln.setAttribute('y1', y(v)); ln.setAttribute('y2', y(v)); grid.appendChild(ln);
+      var tx = document.createElementNS(ns, 'text'); tx.setAttribute('x', L - 6); tx.setAttribute('y', y(v) + 4); tx.setAttribute('text-anchor', 'end'); tx.textContent = v; axis.appendChild(tx);
+    }
+    svg.appendChild(grid);
+    var slot = (W - L - R) / days.length, bw = Math.max(4, Math.min(28, slot - 2));
+    var every = Math.ceil(days.length / Math.max(1, Math.floor((W - L - R) / 52)));
+    days.forEach(function (x, i) {
+      var g = document.createElementNS(ns, 'g');
+      var cx = L + slot * i + slot / 2, h = Math.max(0, y(0) - y(x.visitors));
+      var hit = document.createElementNS(ns, 'rect'); hit.setAttribute('class', 'hit'); hit.setAttribute('x', L + slot * i); hit.setAttribute('y', T); hit.setAttribute('width', slot); hit.setAttribute('height', H - T - B);
+      var col = document.createElementNS(ns, 'path'); col.setAttribute('class', 'col');
+      var x0 = cx - bw / 2, r = Math.min(4, bw / 2, h), yb = y(0), yt = yb - h;
+      col.setAttribute('d', h <= 0 ? '' : 'M' + x0 + ',' + yb + 'V' + (yt + r) + 'Q' + x0 + ',' + yt + ' ' + (x0 + r) + ',' + yt + 'H' + (x0 + bw - r) + 'Q' + (x0 + bw) + ',' + yt + ' ' + (x0 + bw) + ',' + (yt + r) + 'V' + yb + 'Z');
+      col.style.fill = 'var(--accent)';
+      g.appendChild(hit); g.appendChild(col);
+      var on = function (e) { col.style.fill = 'var(--accent-ink)'; var b = col.getBoundingClientRect(); showTip('<b>' + esc(dayLabel(x.day)) + '</b><br>' + n(x.visitors) + (x.visitors === 1 ? ' visitor' : ' visitors'), b.left + b.width / 2, (h > 0 ? b.top : e.clientY)); };
+      var off = function () { col.style.fill = 'var(--accent)'; hideTip(); };
+      hit.addEventListener('mouseenter', on); hit.addEventListener('mousemove', on); hit.addEventListener('mouseleave', off);
+      svg.appendChild(g);
+      if (i % every === 0 || i === days.length - 1) {
+        var lb = document.createElementNS(ns, 'text'); lb.setAttribute('x', cx); lb.setAttribute('y', H - 6); lb.setAttribute('text-anchor', 'middle'); lb.textContent = dayLabel(x.day); axis.appendChild(lb);
+      }
+    });
+    svg.appendChild(axis);
+    box.appendChild(svg);
+  }
+
+  function renderRsvps(d) {
+    var all = d.rsvps || [], current = all.filter(function (r) { return !r.replaced; });
+    $('cAll').textContent = current.length; $('cYes').textContent = d.coming; $('cNo').textContent = d.notComing;
+    var q = $('search').value.trim().toLowerCase();
+    var rows = all.filter(function (r) {
+      if (r.replaced && !showOld) return false;
+      if (filter === 'yes' && !r.coming) return false;
+      if (filter === 'no' && r.coming) return false;
+      return !q || (r.name + ' ' + r.message).toLowerCase().indexOf(q) >= 0;
+    });
+    var body = $('rsvpBody'); body.textContent = '';
+    rows.forEach(function (r) {
+      var tr = el('tr', r.replaced ? 'old' : '');
+      var name = el('td', 'n', r.name || '(no name)'); name.dir = 'auto'; tr.appendChild(name);
+      var st = el('td', 's'); var span = el('span', 'status ' + (r.coming ? 'yes' : 'no')); span.innerHTML = r.coming ? ICONS.yes : ICONS.no; span.appendChild(document.createTextNode(r.coming ? 'Coming' : 'Not coming')); st.appendChild(span); tr.appendChild(st);
+      tr.appendChild(el('td', 'p num-col', r.coming ? n(r.people) : '–'));
+      var m = el('td', 'm msg', r.message || ''); m.dir = 'auto'; tr.appendChild(m);
+      var t = new Date(r.time); var w = el('td', 'w when', ago(t)); w.title = t.toLocaleString(); tr.appendChild(w);
+      body.appendChild(tr);
+    });
+    $('rsvpEmpty').hidden = rows.length > 0;
+    $('rsvpEmpty').textContent = all.length ? 'No replies match.' : 'No replies yet.';
+    var old = all.length - current.length;
+    $('toggleOld').hidden = old === 0;
+    $('toggleOld').textContent = showOld ? 'Hide earlier answers' : 'Show earlier answers (' + old + ')';
+  }
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      filter = c.getAttribute('data-filter');
+      document.querySelectorAll('.chip').forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      if (data) renderRsvps(data);
+    });
+  });
+  $('search').addEventListener('input', function () { if (data) renderRsvps(data); });
+  $('toggleOld').addEventListener('click', function () { showOld = !showOld; if (data) renderRsvps(data); });
+
+  function renderFeed(d) {
+    var ul = $('feed'); ul.textContent = '';
+    (d.recent || []).forEach(function (e) {
+      var li = el('li'); var ic = el('span', 'ico'); ic.innerHTML = ICONS[e.type] || ICONS.visit; li.appendChild(ic);
+      li.appendChild(el('span', null, WORDS[e.type] || e.type));
+      if (e.lang) li.appendChild(el('span', 'badge', (e.lang || '').toUpperCase()));
+      li.appendChild(el('span', 't', ago(new Date(e.time))));
+      ul.appendChild(li);
+    });
+    $('feedEmpty').hidden = (d.recent || []).length > 0;
+  }
+
+  function renderSplit(id, counts, names) {
+    var box = $(id); box.textContent = '';
+    counts = counts || {};
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var total = keys.reduce(function (s, k) { return s + counts[k]; }, 0);
+    if (!total) { box.appendChild(el('div', 'empty', 'No visits yet.')); return; }
+    keys.forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('span', null, names[k] || k));
+      row.appendChild(el('span', 'num', n(counts[k]) + ' · ' + pct(counts[k], total)));
+      var bar = el('div', 'bar'); var fill = el('i'); fill.style.width = (counts[k] / total * 100) + '%'; bar.appendChild(fill); row.appendChild(bar);
+      box.appendChild(row);
+    });
+  }
+
+  window.addEventListener('resize', function () { if (data) renderPerDay(data); });
+  schedule();
+  load();
+})();
+</script>
+</body>
+</html>
