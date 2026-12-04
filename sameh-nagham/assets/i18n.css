@@ -484,13 +484,8 @@ html[lang="ar"] .env-letter .l-date { font-size: 1.15rem; }
 .invite-memory { padding: 0.5rem 1.25rem 2.5rem; text-align: center; }
 .invite-memory-figure { margin: 0 auto; max-width: 22rem; }
 .invite-memory-video {
-  display: block; width: 100%; height: auto; aspect-ratio: 720 / 890; cursor: pointer;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-                      linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-              linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-  mask-composite: intersect;
+  /* The soft cream edges are part of the video itself (no CSS mask), so phones play it smoothly. */
+  display: block; width: 100%; height: auto; aspect-ratio: 720 / 890; cursor: pointer; background: #f8f5f2;
 }
 .invite-memory-caption {
   margin: 0.2rem 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic;

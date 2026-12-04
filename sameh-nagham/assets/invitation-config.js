@@ -94,15 +94,14 @@ window.invitationConfig = {
       showEmbroidery: false
     },
 
-    // Exact address still to be confirmed with the couple. Until then the map preview is off and
-    // "Get directions" searches Google Maps for the hall by name.
+    // "Get directions" opens the couple's Google Maps pin for the hall (29.9903967, 31.2810538).
     venue: { name: "Seven Star Wedding Hall", address: "Cairo, Egypt" },
     venueDays: [
       {
         label: "Venue",
         name: "Seven Star Wedding Hall",
         address: "Cairo, Egypt",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Seven%20Star%20wedding%20hall%20Cairo",
+        mapUrl: "https://maps.app.goo.gl/cbvUNpV5SfR4Vu7w8",
         showMap: false
       }
     ],
@@ -111,10 +110,9 @@ window.invitationConfig = {
       {
         label: "Wedding Day",
         items: [
-          { time: "7:00 PM", title: "Guests Arrive", description: "Welcome drinks as everyone arrives and finds their seat." },
+          { time: "7:00 PM", title: "Guests Arrive", description: "Everyone arrives and finds their seat." },
           { time: "7:45 PM", title: "Zaffa & Grand Entrance", description: "Sameh & Nagham make their entrance." },
           { time: "8:15 PM", title: "First Dance", description: "The couple's first dance as husband and wife." },
-          { time: "9:00 PM", title: "Dinner", description: "Dinner is served." },
           { time: "10:00 PM", title: "Cake & Celebration", description: "Cake cutting, music and dancing." },
           { time: "11:00 PM", title: "Farewell", description: "The celebration ends at 11 PM." }
         ]
@@ -203,7 +201,7 @@ window.invitationConfig = {
             label: "مكان الفرح",
             name: "قاعة أفراح سيفن ستار",
             address: "القاهرة، مصر",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=Seven%20Star%20wedding%20hall%20Cairo",
+            mapUrl: "https://maps.app.goo.gl/cbvUNpV5SfR4Vu7w8",
             showMap: false
           }
         ],
@@ -211,10 +209,9 @@ window.invitationConfig = {
           {
             label: "يوم الفرح",
             items: [
-              { time: "٧:٠٠ م", title: "استقبال المعازيم", description: "مشروبات ترحيب لحد ما الكل يوصل وياخد مكانه." },
+              { time: "٧:٠٠ م", title: "استقبال المعازيم", description: "الكل يوصل وياخد مكانه." },
               { time: "٧:٤٥ م", title: "الزفة ودخلة العرسان", description: "دخلة سامح ونغم." },
               { time: "٨:١٥ م", title: "رقصة السلو", description: "أول رقصة للعرسان مع بعض." },
-              { time: "٩:٠٠ م", title: "العشا", description: "العشا جاهز." },
               { time: "١٠:٠٠ م", title: "التورتة والسهرة", description: "تقطيع التورتة ورقص ومزيكا." },
               { time: "١١:٠٠ م", title: "ختام الفرح", description: "الفرح بيخلص الساعة ١١ بالليل." }
             ]
